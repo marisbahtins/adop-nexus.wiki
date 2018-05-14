@@ -38,17 +38,17 @@ Steps -
 ## Deploy Nexus v3.7.1 using pipelines
 Steps -
   1. Connect to VPN
-  1. Update Nexus vault parameters for swarm node cumulus pipeline
-  1. Create swarm node cumulus pipeline for Nexus3 by loading the cumulus cartridge
-  1. Run Nexus swarm node cumulus pipeline (pipeline created in Step 3)
-  1. Update Nexus vault parameters for persistence layer cumulus pipeline
-  1. Create persistence layer cumulus pipeline for Nexus3
-  1. Run Nexus persistence layer cumulus pipeline (pipeline created in Step 6)
-  1. Update Nexus vault parameters for compose pipeline
-  1. Create Nexus3 compose pipeline by loading the compose cartridge
-  1. Run Nexus compose pipeline (pipeline created in step 9)
-  1. Validate that Nexus is up and running
-  1. Perform Nexus functionality testing
+  2. Update Nexus vault parameters for swarm node cumulus pipeline
+  3. Create swarm node cumulus pipeline for Nexus3 by loading the cumulus cartridge
+  4. Run Nexus swarm node cumulus pipeline (pipeline created in Step 3)
+  5. Update Nexus vault parameters for persistence layer cumulus pipeline
+  6. Create persistence layer cumulus pipeline for Nexus3
+  7. Run Nexus persistence layer cumulus pipeline (pipeline created in Step 6)
+  8. Update Nexus vault parameters for compose pipeline
+  9. Create Nexus3 compose pipeline by loading the compose cartridge
+  10. Run Nexus compose pipeline (pipeline created in step 9)
+  11. Validate that Nexus is up and running
+  12. Perform Nexus functionality testing
 
 ## Enable the upgrade capabilities in both version 2 and version 3
 Steps -
@@ -56,13 +56,12 @@ Steps -
   Follow these steps:
 
    1. Click to expand Administration in the left-hand panel.
-Click the Capabilities menu item to open the respective screen.
-Click the New button to access the Create new capability modal.
-Select Upgrade: Agent as your capability Type.
-Click Add to close the modal and add the capability.
-Copy and save the Access Token found on the Status tab for your new capability. You need it to configure the Upgrade tool in 
-version 3.
-In the lower section of the Capabilities interface, the repository manager acknowledges the upgrade-agent as Active.
+   2. Click the Capabilities menu item to open the respective screen.
+   3. Click the New button to access the Create new capability modal.
+   4. Select Upgrade: Agent as your capability Type.
+   5. Click Add to close the modal and add the capability.
+   6. Copy and save the Access Token found on the Status tab for your new capability. You need it to configure the Upgrade tool in version 3.
+  In the lower section of the Capabilities interface, the repository manager acknowledges the upgrade-agent as Active.
 
 * In version 3, enable the Upgrade capability to open the connection for the upgrade-agent and access the Upgrade tool.
 
