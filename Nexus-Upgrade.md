@@ -1,7 +1,7 @@
 # Introduction
 This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 
-**Current Version**: 2.11.3-01
+**Current Version**: 2.11.3-01<br/>
 **Upgraded Version**: 3.7.1
 
 # High-Level Plan
@@ -21,54 +21,28 @@ Steps -
   5. Perform Nexus functionality testing
   6. Unmute sensu checks for Nexus and continue Pingdom uptime and transaction checks if there's any related to Nexus
 
-## Switch over to NFS from EFS for data storage
-Steps -
-  1. Connect to VPN
-  2. Update Nexus vault parameters for persistence layer and swarm node
-  3. Run Nexus persistence layer infrastructure pipeline
-  4. Copy Nexus EFS data to Nexus NFS using rsync command
-  5. Mute sensu checks for Nexus and pause Pingdom uptime and transaction checks if there's any related to Nexus
-  6. Run Nexus infrastructure pipeline and cycle the node
-  7. Update Nexus vault parameters for compose pipeline
-  8. Run Nexus compose pipeline
-  9. Validate that Nexus is up and running
-  10. Perform Nexus functionality testing
-  11. Unmute sensu checks for Nexus and continue Pingdom uptime and transaction checks if there's any related to Nexus
-
-## Deploy Nexus v3.7.1 using pipelines
-Steps -
-  1. Connect to VPN
-  2. Update Nexus vault parameters for swarm node cumulus pipeline
-  3. Create swarm node cumulus pipeline for Nexus3 by loading the cumulus cartridge
-  4. Run Nexus swarm node cumulus pipeline (pipeline created in Step 3)
-  5. Update Nexus vault parameters for persistence layer cumulus pipeline
-  6. Create persistence layer cumulus pipeline for Nexus3
-  7. Run Nexus persistence layer cumulus pipeline (pipeline created in Step 6)
-  8. Update Nexus vault parameters for compose pipeline
-  9. Create Nexus3 compose pipeline by loading the compose cartridge
-  10. Run Nexus compose pipeline (pipeline created in step 9)
-  11. Validate that Nexus is up and running
-  12. Perform Nexus functionality testing
+## Deploy Nexus v3.7.1 container on ADOP/C
+Steps - 
 
 ## Enable the upgrade capabilities in both version 2 and version 3
 Steps -
-* In version 2, enable the Upgrade: Agent capability to open the connection for the upgrade-agent.
+* In version 2, enable the _Upgrade: Agent_ capability to open the connection for the _upgrade-agent_.
   Follow these steps:
 
-   1. Click to expand Administration in the left-hand panel.
-   2. Click the Capabilities menu item to open the respective screen.
+   1. Click to expand _Administration_ in the left-hand panel.
+   2. Click the _Capabilities_ menu item to open the respective screen.
    3. Click the New button to access the Create new capability modal.
-   4. Select Upgrade: Agent as your capability Type.
+   4. Select _Upgrade: Agent_ as your capability _Type_.
    5. Click Add to close the modal and add the capability.
-   6. Copy and save the Access Token found on the Status tab for your new capability. You need it to configure the Upgrade tool in version 3.<br/>
+   6. Copy and save the _Access Token_ found on the Status tab for your new capability. You need it to configure the Upgrade tool in version 3.<br/>
 
-  In the lower section of the Capabilities interface, the repository manager acknowledges the upgrade-agent as Active.
-* In version 3, enable the Upgrade capability to open the connection for the upgrade-agent and access the Upgrade tool.
+  In the lower section of the _Capabilities_ interface, the repository manager acknowledges the upgrade-agent as _Active_.
+* In version 3, enable the _Upgrade_ capability to open the connection for the upgrade-agent and access the Upgrade tool.
 
   Follow these steps:
-    1. Click Capabilities in the System section of the Administration main menu to open the Capabilities feature view.
+    1. Click _Capabilities_ in the System section of the _Administration_ main menu to open the Capabilities feature view.
     2. Click Create capability.
-    3. Select Upgrade, then click Create capability to enable the upgrade capability.
+    3. Select _Upgrade_, then click _Create capability_ to enable the upgrade capability.
 
 ## Perform Upgrade using HTTP Download method
 Steps -
@@ -143,7 +117,7 @@ Resolution: Do not use EFS.
   2. When using ELB URL for the upgrade, error "Request failed during failure mode: HTTP 502 Bad Gateway" encountered for some of the repositories.
 Resolution: Use IP url during the actual upgrade.
 
-Useful links:
+Useful links:<br/>
 https://help.sonatype.com/display/NXRM3/Upgrading#Upgrading-Upgradingfrom2.xto3.y
 https://help.sonatype.com/display/NXRM3/Upgrade+Procedures
 https://help.sonatype.com/display/NXRM3/Data+Transfer+Methods
