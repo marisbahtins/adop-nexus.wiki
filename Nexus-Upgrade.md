@@ -60,7 +60,7 @@ Steps -
    3. Click the New button to access the Create new capability modal.
    4. Select Upgrade: Agent as your capability Type.
    5. Click Add to close the modal and add the capability.
-   6. Copy and save the Access Token found on the Status tab for your new capability. You need it to configure the Upgrade tool in version 3.
+   6. Copy and save the Access Token found on the Status tab for your new capability. You need it to configure the Upgrade tool in version 3.    
   In the lower section of the Capabilities interface, the repository manager acknowledges the upgrade-agent as Active.
 
 * In version 3, enable the Upgrade capability to open the connection for the upgrade-agent and access the Upgrade tool.
