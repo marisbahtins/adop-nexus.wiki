@@ -6,10 +6,9 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 
 # High-Level Plan
 * Upgrade from version 2.11.3-01 to 2.14.5
-* Switch over to NFS from EFS for data storage
-* Deploy Nexus v3.7.1 using pipelines
+* Deploy Nexus v3.7.1 container on ADOP/C
 * Enable the upgrade capabilities in both version 2 and version 3
-* Perform the upgrade using HTTP Download method
+* ?? Perform the upgrade using ... method
 
 ## Upgrade from version 2.11.2-06 to 2.14.5
 Steps -
