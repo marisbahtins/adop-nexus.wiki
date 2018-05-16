@@ -54,7 +54,7 @@ export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
 source ./conf/env.provider.sh
 source credentials.generate.sh
 source env.config.sh
-docker-compose -f docker-compose.nexus.yml up -d
+docker-compose -f docker-compose.nexus3.yml up -d
 ```
    4. To access Nexus3 you have to add 8082 port in your security group temporary. Nexus3 Url: http://##your-adop-c-private-ip##:8082/nexus3
 
