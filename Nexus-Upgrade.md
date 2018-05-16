@@ -50,6 +50,7 @@ nexus3:
 ```
    3. Run these commands in your shell
 ```
+export CUSTOM_NETWORK_NAME=local_network
 export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
 source ./conf/env.provider.sh
 source credentials.generate.sh
