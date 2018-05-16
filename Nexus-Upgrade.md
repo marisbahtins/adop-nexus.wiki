@@ -26,7 +26,7 @@ nexus3:
     image: dockerhub.accenture.com/maris.bahtins/adop-nexus:13
     net: ${CUSTOM_NETWORK_NAME}
     volumes:
-        - nexus_sonatype_work:/nexus-data
+        - nexus_data:/nexus-data
     ports:
         - "8082:8081"
     environment:
