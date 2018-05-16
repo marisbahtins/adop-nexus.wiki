@@ -72,7 +72,7 @@ Steps -
     2. Click Create capability.
     3. Select _Upgrade_, then click _Create capability_ to enable the upgrade capability.
 
-## Perform upgrade using Data Transfer Methods 
+## Perform Upgrade using HTTP Download method
 Steps -
    1. In version 3, go to the _Administration_ menu.
    2. Select _Upgrade_ located in the _System section_ of the _Administration_ main menu to open the wizard.
@@ -96,9 +96,9 @@ Steps -
    17. When you see _"<number of minutes> since last change, press "Continue" when ready"_ on the last row, you will notice that the Continue button is still disabled. Refresh the page to enable the Continue button.
    18. When you are done with the syncing process, click Continue.
    19. Click Yes on the _Stop waiting_ for changes dialog box to confirm. When sync process is done, any changes made on the repositories in Nexus 2 will no longer be copied to Nexus 3.
-   20. In the finishing screen, the upgrade status of the repositories are shown.
+   20. In the finishing screen, the upgrade status of the repositories is shown.
    21. Once all the statuses are COMPLETED, click Done. You will then see a small dialog box on the upper right of the screen that "Upgrade is Done"
-   22. Validate that everyting is still working as expected.
+   22. Validate that everything is still working as expected.
 
 # Issues
 ## Outstanding issues
