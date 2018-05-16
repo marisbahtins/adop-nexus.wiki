@@ -105,6 +105,50 @@ Steps -
    21. Once all the statuses are COMPLETED, click Done. You will then see a small dialog box on the upper right of the screen that "Upgrade is Done"
    22. Validate that everything is still working as expected.
 
+## Kill Nexus 2 and deploy Nexus 3 on ADOP/C
+As we have upgraded our Nexus now we need to deploy Nexus3 in the proper way.
+Steps - 
+   1. docker-compose -f docker-compose.nexus.yml down
+   2. Update docker-compose and default volume yml files.
+The snippet of changes you need to make to the nexus service in docker-compose.yml
+```
+nexus:
+  container_name: nexus
+  restart: always
+- image: 
++ image: accenture/adop-nexus:0.2.0
+  net: ${CUSTOM_NETWORK_NAME}
+  expose:
+    - "8081"
+  environment:
+    NEXUS_BASE_URL: "${PROTO}://${TARGET_HOST}/nexus"
++   NEXUS_CONTEXT: "nexus"
++   NEXUS_ADMIN_PASSWORD: "${INITIAL_ADMIN_PASSWORD_PLAIN}"
+    LDAP_SEARCH_BASE: "${LDAP_FULL_DOMAIN}"
+    LDAP_ENABLED: "true"
+    LDAP_URL: "ldap"
+    LDAP_BIND_DN: "${LDAP_ADMIN},${LDAP_FULL_DOMAIN}"
++   LDAP_BIND_PASSWORD: "${LDAP_PWD}"
+    LDAP_USER_PASSWORD_ATTRIBUTE: "userPassword"
+    LDAP_USER_BASE_DN: "${LDAP_USER_BASE_DN}"
+    LDAP_GROUP_BASE_DN: "${LDAP_GROUP_BASE_DN}"
+-   LDAP_BIND_PASSWORD: "${LDAP_PWD}"
+```
+The snippet of changes you need to make to the nexus service in etc/volumes/local/default.yml
+```
+nexus:
+  volumes:
+-   - nexus_sonatype_work:/sonatype-work
++   - nexus_sonatype_work:/nexus-data
+```
+The snippet of changes you need to make to the nexus service in etc/volumes/nfs/default.yml
+```
+nexus:
+  volume_driver: nfs
+  volumes:
+-   - ${NFS_HOST}/nfs/nexus_sonatype_work:/sonatype-work
++   - ${NFS_HOST}/nfs/nexus_sonatype_work:/nexus-data
+```
 # Issues
 ## Outstanding issues
   1. View privileges are missing on the migrated repositories.
