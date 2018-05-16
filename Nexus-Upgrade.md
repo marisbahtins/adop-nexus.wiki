@@ -8,17 +8,49 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 * Upgrade from version 2.11.3-01 to 2.14.5
 * Deploy Nexus v3.7.1 container on ADOP/C
 * Enable the upgrade capabilities in both version 2 and version 3
-* ?? Perform the upgrade using ... method
+* Perform the upgrade using Data transfer
 
 ## Upgrade from version 2.11.2-06 to 2.14.5
 Steps -
 * Redeploy Nexus using version 2.14.5 (docker image: accenture/adop-nexus:0.1.4)
    1. ...
+
 ## Deploy Nexus v3.7.1 container on ADOP/C
 Steps - 
-   1. SSH on ADOP/C
-   2. Create docker volume name: nexus3_nexus_data
-   3. Give run command to launch nexus3
+   1. SSH on your ADOP/C
+   2. _cd_ to your root _adop-docker-compose_ folder and create _docker-compose.nexus3.yml_ file paste content below:<br/>
+```
+nexus3:
+    container_name: nexus3
+    restart: always
+    image: dockerhub.accenture.com/maris.bahtins/adop-nexus:13
+    net: ${CUSTOM_NETWORK_NAME}
+    volumes:
+        - nexus_sonatype_work:/nexus-data
+    ports:
+        - "8082:8081"
+    environment:
+        NEXUS_BASE_URL: "http://${PRIVATE_IP}:8082/nexus3"
+        NEXUS_CONTEXT: "nexus3"
+        NEXUS_ADMIN_PASSWORD: "${INITIAL_ADMIN_PASSWORD_PLAIN}"
+        LDAP_SEARCH_BASE: "${LDAP_FULL_DOMAIN}"
+        LDAP_ENABLED: "true"
+        LDAP_URL: "ldap"
+        LDAP_BIND_DN: "${LDAP_ADMIN},${LDAP_FULL_DOMAIN}"
+        LDAP_BIND_PASSWORD: "${LDAP_PWD}"
+        LDAP_USER_PASSWORD_ATTRIBUTE: "userPassword"
+        LDAP_USER_BASE_DN: "${LDAP_USER_BASE_DN}"
+        LDAP_GROUP_BASE_DN: "${LDAP_GROUP_BASE_DN}"
+```
+   3. Run these commands in your shell
+```
+export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
+source ./conf/env.provider.sh
+source credentials.generate.sh
+source env.config.sh
+docker-compose -f docker-compose.nexus.yml up -d
+```
+   4. To access Nexus3 you have to add temporary in your security group 8082 port. Nexus3 Url: http://<your-adop-c-private-ip>:8082/nexus3
 
 ## Enable the upgrade capabilities in both version 2 and version 3
 Steps -
@@ -40,65 +72,9 @@ Steps -
     2. Click Create capability.
     3. Select _Upgrade_, then click _Create capability_ to enable the upgrade capability.
 
-## Perform Upgrade using HTTP Download method
+## Perform upgrade using Data Transfer Methods 
 Steps -
-  1. In version 3, go to the Administration menu.
-  2. Select Upgrade located in the System section of the Administration main menu to open the wizard.
-  3. In the Overview screen, click Next to begin.
-  4. In the Agent Connection screen, provide the IP URL of Nexus 2 (example: <ip address>:8081/nexus) and the Access Token copied from Nexus 2 Upgrade: Agent capability Status tab (same token you noted earlier). Click Next.
-  5. In the Content screen, select the following and click Next.
-   * Repository configuration and content (this includes user accounts and associated security settings)
-   * Server configuration
-
-  6. In the Repository Defaults screen, select "Download (slowest)" as the transfer method and click Next.
-  Note: When selecting a different transfer method, the method might not be updated. Validate that the transfer method is correct by checking the Method column on the next step. If the Method column is different with the method selected, you will need to start again the upgrade process from Step 1.
-
-  7. In the Repositories screen, select all the repositories to be upgraded and click Next.
-  8. In the Preview screen, validate that everything is INITITIALIZED and click Begin to proceed.
-  9. Click Yes on the Begin Upgrade window.
-  10. As the upgrade process starts, you will be logged out from Nexus and will be prompted with login dialog box.
-  11. Login to Nexus 3 using your EID and password (make sure you have Administrator access in Nexus 2 before the upgrade so you will be able to login to Nexus 3 with the same access level)
-  12. Go to Administrator menu
-  13. Select Upgrade located in the System section of the Administration main menu.
-  14. In the Preparing screen, the status of the contents and repositories to be upgraded are shown.
-  15. Once all the statuses are COMPLETED, click Continue.
-  16. In the Synchronizing screen, the sync process status is shown. This is when the copy process is happening. During the sync process, user can still update the existing repositories in Nexus 2 and any updates on the repository will be synced to Nexus 3.
-  17. When you see "<number of minutes> since last change, press "Continue" when ready" on the last row, you will notice that the Continue button is still disabled. Refresh the page to enable the Continue button.
-  18. When you are done with the syncing process, click Continue.
-  19. Click Yes on the Stop waiting for changes dialog box to confirm. When sync process is done, any changes made on the repositories in Nexus 2 will no longer be copied to Nexus 3.
-  20. In the finishing screen, the upgrade status of the repositories is shown.
-  21. Once all the statuses are COMPLETED, click Done. You will then see a small dialog box on the upper right of the screen that "Upgrade is Done"
-  22. Validate that everything is still working as expected.
-
-## Post Upgrade
-  1. Flick over proxy endpoints
-  2. Repoint any sensu/pingdom monitoring
-
-# Data Transfer Methods 
-## a. HTTP Downloading
-This has been tested in Dev and UAT environment.
-
-Description: _HTTP download is a transfer method in which version 3 makes HTTP requests to version 2 to transfer configuration and data. This is the slowest option. If version 2 and version 3 are running on different machines and do not share access to the same file system storage, you must use the HTTP download method._
-
-If using this method, we can run Nexus 3 on a different instance with it's own EFS.
-
-## b. File System Copying
-This has been tested in Dev environment.
-
-Description: _In this transfer method, version 2 tells version 3 the path of the file content to transfer and a simple file system copying is performed. This upgrade method works if versions 2 and version 3 are configured to access the same storage system on identically named mount points. It is a faster process than the HTTP Download method, and has less impact on the performance of version 2._
-
-If using this method, we need to make sure that Nexus 2 and Nexus 3 are configured to access the same storage system (same EFS).
-
-The way it works is Nexus 3 tries to check the Nexus 2 repository that you want to upgrade under the <path>/storage/<repository-id> path. If Nexus 3 did not find the Nexus 2 repository in the mentioned path, it will throw an error like below and the only available data transfer method would be HTTP Downloading.
-
-> 2018-01-05 05:17:23,373+0000 DEBUG [qtp22552768-47] admin com.sonatype.nexus.migration.repository.RepositoryPrepareStep - Fetched repository details for apache-snapshots: RepositoryClient$RepositoryDetailXO(id:apache-snapshots, type:proxy, format:maven2, supported:true, storageDir:/sonatype-work/storage/apache-snapshots)
-> 2018-01-05 05:17:23,474+0000 DEBUG [qtp22552768-47] admin com.sonatype.nexus.migration.repository.IngestionValidationImpl - Cannot access test file /sonatype-work/storage/apache-snapshots/.nexus/migration-ingestion-testfile.tmp from this process
-> 2018-01-05 05:17:23,489+0000 ERROR [qtp22552768-47] admin com.sonatype.nexus.migration.repository.RepositoryPrepareStep - Failed transition: CONFIGURED -> INITIALIZED
-> java.lang.IllegalStateException: Ingestion method FS_COPY unavailable from repository apache-snapshots to blob store default. Allowed: [[DOWNLOAD]]
-
-## c. File System Hard Linking
- 
-Description: _In this transfer method, version 2 tells version 3 the path of the file content to transfer and a file system hard link to the same content is created. This upgrade method works if versions 2 and version 3 are configured to access the same storage system on identically named mount points and hard linking is supported by the file system used. It is the fastest transfer method._
+   1.  
 
 # Issues
 ## Outstanding issues
@@ -107,10 +83,10 @@ Description: _In this transfer method, version 2 tells version 3 the path of the
    * Artifacts can still be downloaded but not browsable from the UI
 
 ## Issues encountered during upgrade
-  1. Error when updating the Upgrade: Agent capability in Nexus 3.
-Cause: Nexus is not able to create the repository schema for migrateagent db because of disk quota exceeded error.
+  ?? 1. Error when updating the Upgrade: Agent capability in Nexus 3.
+Cause: Nexus is not able to create the repository schema for migrated agent db because of disk quota exceeded error.
 Resolution: Do not use EFS.
-  2. When using ELB URL for the upgrade, error "Request failed during failure mode: HTTP 502 Bad Gateway" encountered for some of the repositories.
+  ?? 2. When using ELB URL for the upgrade, error "Request failed during failure mode: HTTP 502 Bad Gateway" encountered for some of the repositories.
 Resolution: Use IP url during the actual upgrade.
 
 Useful links:<br/>
