@@ -8,12 +8,17 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 * Upgrade from version 2.11.3-01 to 2.14.5
 * Deploy Nexus v3.7.1 container on ADOP/C
 * Enable the upgrade capabilities in both version 2 and version 3
-* Perform the upgrade using Data transfer
+* Perform Upgrade using HTTP Download method
 
 ## Upgrade from version 2.11.2-06 to 2.14.5
 Steps -
 * Redeploy Nexus using version 2.14.5 (docker image: accenture/adop-nexus:0.1.4)
-   1. ...
+   1. SSH on your ADOP/C
+   2. _cd_ to your root _adop-docker-compose_ folder
+   3. Update docker-compose.yml to use Nexus 2.14.5 image
+   4. Re-deploy adop-c
+   5. Validate that Nexus is up and running
+   6. Perform Nexus functionality testing
 
 ## Deploy Nexus v3.7.1 container on ADOP/C
 Steps - 
@@ -23,7 +28,7 @@ Steps -
 nexus3:
     container_name: nexus3
     restart: always
-    image: dockerhub.accenture.com/maris.bahtins/adop-nexus:13
+    image: accenture/adop-nexus:0.2.x
     net: ${CUSTOM_NETWORK_NAME}
     volumes:
         - nexus_data:/nexus-data
