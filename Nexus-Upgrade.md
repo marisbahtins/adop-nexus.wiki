@@ -106,16 +106,20 @@ Steps -
    22. Validate that everything is still working as expected.
 
 ## Kill Nexus 2 and deploy Nexus 3 on ADOP/C
-As we have upgraded our Nexus now we need to deploy Nexus3 in the proper way.
+As we have upgraded our Nexus now we need to deploy Nexus3 in the proper way.<br/>
 Steps - 
-   1. docker-compose -f docker-compose.nexus.yml down
-   2. Update docker-compose and default volume yml files.
-The snippet of changes you need to make to the nexus service in docker-compose.yml
+   1. Remove 8082 port what you add in your security group.
+   2. Remove Nexus3 container.
+```
+docker-compose -f docker-compose.nexus.yml down
+```
+   3. Update docker-compose and default volume yml files.
+The snippet of changes you need to make to the Nexus service in docker-compose.yml
 ```
 nexus:
   container_name: nexus
   restart: always
-- image: 
+- image: accenture/adop-nexus:0.1.4
 + image: accenture/adop-nexus:0.2.0
   net: ${CUSTOM_NETWORK_NAME}
   expose:
@@ -134,14 +138,14 @@ nexus:
     LDAP_GROUP_BASE_DN: "${LDAP_GROUP_BASE_DN}"
 -   LDAP_BIND_PASSWORD: "${LDAP_PWD}"
 ```
-The snippet of changes you need to make to the nexus service in etc/volumes/local/default.yml
+The snippet of changes you need to make to the Nexus service in etc/volumes/local/default.yml
 ```
 nexus:
   volumes:
 -   - nexus_sonatype_work:/sonatype-work
 +   - nexus_sonatype_work:/nexus-data
 ```
-The snippet of changes you need to make to the nexus service in etc/volumes/nfs/default.yml
+The snippet of changes you need to make to the Nexus service in etc/volumes/nfs/default.yml
 ```
 nexus:
   volume_driver: nfs
@@ -149,6 +153,12 @@ nexus:
 -   - ${NFS_HOST}/nfs/nexus_sonatype_work:/sonatype-work
 +   - ${NFS_HOST}/nfs/nexus_sonatype_work:/nexus-data
 ```
+   4. Re-launch adop
+```
+export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
+./adop compose -i ${PRIVATE_IP} -f etc/aws/default.yml init --without-load --with-stdout
+```
+
 # Issues
 ## Outstanding issues
   1. View privileges are missing on the migrated repositories.
