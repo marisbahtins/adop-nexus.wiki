@@ -5,7 +5,7 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 **Upgraded Version**: 3.7.1
 
 # High-Level Plan
-* [Upgrade from version 2.11.3-01 to 2.14.5]()
+* [Upgrade from version 2.11.3-01 to 2.14.5](#upgrade-from-version-2112-06-to-2145)
 * [Deploy Nexus v3.7.1 container on ADOP/C]()
 * [Enable the upgrade capabilities in both version 2 and version 3]()
 * [Perform Upgrade using HTTP Download method]()
