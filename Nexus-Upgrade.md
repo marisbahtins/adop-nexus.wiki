@@ -50,7 +50,7 @@ source credentials.generate.sh
 source env.config.sh
 docker-compose -f docker-compose.nexus.yml up -d
 ```
-   4. To access Nexus3 you have to add temporary in your security group 8082 port. Nexus3 Url: http://<your-adop-c-private-ip>:8082/nexus3
+   4. To access Nexus3 you have to add 8082 port in your security group temporary. Nexus3 Url: http://##your-adop-c-private-ip##:8082/nexus3
 
 ## Enable the upgrade capabilities in both version 2 and version 3
 Steps -
