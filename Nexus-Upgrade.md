@@ -77,10 +77,28 @@ Steps -
    1. In version 3, go to the _Administration_ menu.
    2. Select _Upgrade_ located in the _System section_ of the _Administration_ main menu to open the wizard.
    3. In the _Overview_ screen, click Next to begin.
-In the Agent Connection screen, provide the IP URL of Nexus 2 (example: <ip address>:8081/nexus) and the Access Token copied from Nexus 2 Upgrade: Agent capability Status tab (same token you noted earlier). Click Next.
-In the Content screen, select the following and click Next.
-Repository configuration and content (this includes user accounts and associated security settings)
-Server configuration
+   4. In the _Agent Connection_ screen, provide the IP URL of Nexus 2 (http://nexus:8081/nexus) and the _Access Token_ copied from Nexus 2 Upgrade: Agent capability Status tab (same token you noted earlier). Click Next.
+   5. In the Content screen, select the following and click Next.
+      * Repository configuration and content (this includes user accounts and associated security settings)
+      * Server configuration
+   6. In the _Repository Defaults_ screen, select "Download (slowest)" as the transfer method and click Next.
+      Note: When selecting a different transfer method, the method might not be updated. Validate that the transfer method is correct by checking the Method column on the next step. If the Method column is different with the method selected, you will need to start again the upgrade process from Step 1.
+   7. In the _Repositories screen_, select all the repositories to be upgraded and click Next.
+   8. In the _Preview screen_, validate that everything is INITITIALIZED and click Begin to proceed.
+   9. Click Yes on the _Begin Upgrade_ window.
+   10. As the upgrade process starts, you will be logged out from Nexus and will be prompted with login dialog box.
+   11. Login to Nexus 3 using your EID and password (make sure you have Administrator access in Nexus 2 before the upgrade so you will be able to login to Nexus 3 with the same access level)
+   12. Go to Administrator menu
+   13. Select _Upgrade_ located in the System section of the _Administration _main menu.
+   14. In the _Preparing _screen, the status of the contents and repositories to be upgraded are shown.
+   15. Once all the statuses are COMPLETED, click Continue.
+   16. In the _Synchonizing _screen, the sync process status is shown. This is when the copy process is happening. During the sync process, user can still update the existing repositories in Nexus 2 and any updates on the repository will be synced to Nexus 3.
+   17. When you see _"<number of minutes> since last change, press "Continue" when ready"_ on the last row, you will notice that the Continue button is still disabled. Refresh the page to enable the Continue button.
+   18. When you are done with the syncing process, click Continue.
+   19. Click Yes on the _Stop waiting_ for changes dialog box to confirm. When sync process is done, any changes made on the repositories in Nexus 2 will no longer be copied to Nexus 3.
+   20. In the finishing screen, the upgrade status of the repositories are shown.
+   21. Once all the statuses are COMPLETED, click Done. You will then see a small dialog box on the upper right of the screen that "Upgrade is Done"
+   22. Validate that everyting is still working as expected.
 
 # Issues
 ## Outstanding issues
