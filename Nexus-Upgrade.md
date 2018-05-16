@@ -144,9 +144,9 @@ The snippet of changes you need to make to the Nexus service in etc/volumes/loca
 nexus:
   volumes:
 -   - nexus_sonatype_work:/sonatype-work
-+   - nexus_sonatype_work:/nexus-data
++   - nexus_data:/nexus-data
 ```
-The snippet of changes you need to make to the Nexus service in etc/volumes/nfs/default.yml
+?? The snippet of changes you need to make to the Nexus service in etc/volumes/nfs/default.yml
 ```
 nexus:
   volume_driver: nfs
