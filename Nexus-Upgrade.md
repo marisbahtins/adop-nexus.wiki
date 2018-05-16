@@ -74,7 +74,13 @@ Steps -
 
 ## Perform upgrade using Data Transfer Methods 
 Steps -
-   1.  
+   1. In version 3, go to the _Administration_ menu.
+   2. Select _Upgrade_ located in the _System section_ of the _Administration_ main menu to open the wizard.
+   3. In the _Overview_ screen, click Next to begin.
+In the Agent Connection screen, provide the IP URL of Nexus 2 (example: <ip address>:8081/nexus) and the Access Token copied from Nexus 2 Upgrade: Agent capability Status tab (same token you noted earlier). Click Next.
+In the Content screen, select the following and click Next.
+Repository configuration and content (this includes user accounts and associated security settings)
+Server configuration
 
 # Issues
 ## Outstanding issues
