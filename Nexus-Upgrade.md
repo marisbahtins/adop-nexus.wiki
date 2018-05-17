@@ -167,13 +167,6 @@ export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
    * Known issue as per https://issues.sonatype.org/browse/NEXUS-12222
    * Artifacts can still be downloaded but not browsable from the UI
 
-## Issues encountered during upgrade
-  ?? 1. Error when updating the Upgrade: Agent capability in Nexus 3.
-Cause: Nexus is not able to create the repository schema for migrated agent db because of disk quota exceeded error.
-Resolution: Do not use EFS.
-  ?? 2. When using ELB URL for the upgrade, error "Request failed during failure mode: HTTP 502 Bad Gateway" encountered for some of the repositories.
-Resolution: Use IP url during the actual upgrade.
-
 Useful links:<br/>
 https://help.sonatype.com/display/NXRM3/Upgrading#Upgrading-Upgradingfrom2.xto3.y
 https://help.sonatype.com/display/NXRM3/Upgrade+Procedures
