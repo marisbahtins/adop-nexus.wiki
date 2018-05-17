@@ -160,6 +160,7 @@ nexus:
 export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
 ./adop compose -i ${PRIVATE_IP} -f etc/aws/default.yml init --without-load --with-stdout
 ```
+Note: _If you hit Nexus and it give 502 you can restart proxy container. It sill hold old cache and that why it not able to reach the site._
 
 # Issues
 ## Outstanding issues
