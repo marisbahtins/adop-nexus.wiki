@@ -113,7 +113,7 @@ Steps -
    1. Remove 8082 port what you add in your security group.
    2. Remove Nexus3 container.
 ```
-docker-compose -f docker-compose.nexus.yml down
+docker-compose -f docker-compose.nexus3.yml down
 ```
    3. Update docker-compose and default volume yml files.
 The snippet of changes you need to make to the Nexus service in docker-compose.yml
