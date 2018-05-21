@@ -6,7 +6,7 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 
 > Before proceeding with upgrade ensure to take a backup of your ADOP/C data.<br/>
 
-> These Nexus steps is based on assumption that your ADOP/C is running on AWS but instructions can be apdapted as appropriate for another cloud provider/on-prem.
+> These Nexus steps is based on assumption that your ADOP/C is running on AWS but instructions can be adapted as appropriate for another cloud provider/on-prem.
 
 **Current Version**: 2.11.3-01<br/>
 **Upgraded Version**: 3.7.1
@@ -103,7 +103,7 @@ Steps -
    6. In the _Repository Defaults_ screen, select "Download (slowest)" as the transfer method and click Next.
       Note: When selecting a different transfer method, the method might not be updated. Validate that the transfer method is correct by checking the Method column on the next step. If the Method column is different with the method selected, you will need to start again the upgrade process from Step 1.
    7. In the _Repositories screen_, select all the repositories to be upgraded and click Next.
-   8. In the _Preview screen_, validate that everything is INITITIALIZED and click Begin to proceed.
+   8. In the _Preview screen_, validate that everything is INITIALIZED and click Begin to proceed.
    9. Click Yes on the _Begin Upgrade_ window.
    10. As the upgrade process starts, you will be logged out from Nexus and will be prompted with login dialog box.
    11. Login to Nexus 3 using your username and password (make sure your user have Administrator access in Nexus 2 before the upgrade so you will be able to login to Nexus 3 with the same access level)
@@ -122,7 +122,7 @@ Steps -
 ## Kill Nexus 2 and deploy Nexus 3 on ADOP/C
 As we have upgraded our Nexus now we need to deploy Nexus3 in the proper way.<br/>
 Steps - 
-   1. Remove 8082 port what you add on your AWS security group for another cloud provider you have to do the same or close firewall if you are not using a cloud.
+   1. Remove 8082 port what you add to your AWS security group for another cloud provider you have to do the same or close firewall if you are not using a cloud.
    2. Remove Nexus3 container.
 ```
 docker-compose -f docker-compose.nexus3.yml down
