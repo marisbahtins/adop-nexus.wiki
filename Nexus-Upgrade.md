@@ -2,8 +2,10 @@
 This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 
 # Before your start please read this!!!
-> Please do not pull latest adop-docker-compose and run init as that will invalidate your nexus setup.
-> Before proceeding with upgrade ensure to take a backup of your ADOP/C data.
+> Please do not pull latest adop-docker-compose and run init as that will invalidate your nexus setup.<br/>
+
+> Before proceeding with upgrade ensure to take a backup of your ADOP/C data.<br/>
+
 > These Nexus steps is based on assumption that your ADOP/C is running on AWS but instructions can be apdapted as appropriate for another cloud provider/on-prem.
 
 **Current Version**: 2.11.3-01<br/>
