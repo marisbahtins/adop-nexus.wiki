@@ -184,7 +184,7 @@ Note: _If you hit Nexus and it give 502 you can restart proxy container. It sill
 |---------|----------|---------------|
 |Upload artifact to hosted repository manually| 1. Open the command line on your local machine and ensure you have curl installed</br>2. Run the following command: curl -v --user <USERNAME>:<PASSWORD> --upload-file local_file_name.extension http://<NEXUS3_URL>/repository/<REPO_NAME>/<REPO_FILE_PATH>/name_of_file.extension<br/>3. Ensure you replace <USERNAME> and <PASSWORD> with your username and password respectively. Make sure to also replace local_file_name.extension with the file name and path of where your file is stored that you want to upload. Finally replace <REPO_NAME>, <REPO_FILE_PATH> and name_of_file.extension with the correct repository name, the repository target path and the new name for your file with its appropriate extension.<br/> 4. For more information regarding how to upload artifacts refer to this [page](https://support.sonatype.com/hc/en-us/articles/115006744008-How-can-I-programmatically-upload-an-artifact-into-Nexus-3-)|Artifact is uploaded and accessible using the repository path.|
 |Download artifact from repository path|1. Go to the hosted repository path<br/>2. Download the artifact that you uploaded earlier|Artifact is downloaded and not corrupted.|
-|Search functionality|1. On the left hand pane, click "Search"<br/>2.Search for a repository/privilege/role|Search result is displayed.|
+|Search functionality|1. On the left-hand pane, click "Search"<br/>2. Search for a repository/privilege/role|Search result is displayed.|
 
 # Issues
 ## Outstanding issues
