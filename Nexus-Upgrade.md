@@ -64,8 +64,7 @@ source credentials.generate.sh
 source env.config.sh
 docker-compose -f docker-compose.nexus3.yml up -d
 ```
-   4. To access Nexus3 you have to add 8082 port in your security group temporary. Nexus3 Url: http://##your-adop-c-private-ip##:8082/nexus3
-
+   4. To access Nexus3 you have to add 8082 port in your AWS Security group temporary for another cloud provider you have to do the same or open firewall if you are not using a cloud. Nexus3 Url: http://##your-adop-c-private-ip##:8082/nexus3
 ## Enable the upgrade capabilities in both version 2 and version 3
 Steps -
 * In version 2, enable the _Upgrade: Agent_ capability to open the connection for the _upgrade-agent_.
@@ -117,7 +116,7 @@ Steps -
 ## Kill Nexus 2 and deploy Nexus 3 on ADOP/C
 As we have upgraded our Nexus now we need to deploy Nexus3 in the proper way.<br/>
 Steps - 
-   1. Remove 8082 port what you add in your security group.
+   1. Remove 8082 port what you add on your AWS security group for another cloud provider you have to do the same or close firewall if you are not using a cloud.
    2. Remove Nexus3 container.
 ```
 docker-compose -f docker-compose.nexus3.yml down
@@ -165,13 +164,13 @@ nexus:
    4. Re-launch adop
 ```
 export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
-./adop compose -i ${PRIVATE_IP} -f etc/aws/default.yml init --without-load --with-stdout
+./adop compose -i ${PRIVATE_IP} -f etc/aws/default.yml init
 ```
 Note: _If you hit Nexus and it give 502 you can restart proxy container. It sill hold old cache and that why it not able to reach the site._
 
 # Issues
 ## Outstanding issues
-  1. View privileges are missing on the migrated repositories. The solutuion for this issue is on the SonaType ticket.
+  1. View privileges are missing on the migrated repositories. The solution for this issue is on the SonaType ticket.
    * Known issue as per https://issues.sonatype.org/browse/NEXUS-12222
    * Artifacts can still be downloaded but not browsable from the UI
 
