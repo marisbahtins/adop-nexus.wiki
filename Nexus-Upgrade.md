@@ -154,7 +154,7 @@ nexus:
 ```
 The snippet of changes you need to make to the Nexus service in etc/volumes/local/default.yml
 ```
-nexus:
+nexus:0
   volumes:
 -   - nexus_sonatype_work:/sonatype-work
 +   - nexus_data:/nexus-data
@@ -167,7 +167,11 @@ nexus:
 -   - ${NFS_HOST}/nfs/nexus_sonatype_work:/sonatype-work
 +   - ${NFS_HOST}/nfs/nexus_sonatype_work:/nexus-data
 ```
-   4. Re-launch adop
+   4. Update local administrator password, skip if your password is the same as default: "admin123".
+```
+echo your-local-admin-password > $(docker volume inspect -f {{.Mountpoint}} nexus_data) 
+```
+   5. Re-launch adop
 ```
 export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
 ./adop compose -i ${PRIVATE_IP} -f etc/aws/default.yml init
