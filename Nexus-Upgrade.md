@@ -1,6 +1,11 @@
 # Introduction
 This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 
+# Before your start please read this!!!
+> Please do not pull latest adop-docker-compose and run init as that will invalidate your nexus setup.
+> Before proceeding with upgrade ensure to take a backup of your ADOP/C data.
+> These Nexus steps is based on assumption that your ADOP/C is running on AWS but instructions can be apdapted as appropriate for another cloud provider/on-prem.
+
 **Current Version**: 2.11.3-01<br/>
 **Upgraded Version**: 3.7.1
 
@@ -94,7 +99,7 @@ Steps -
    8. In the _Preview screen_, validate that everything is INITITIALIZED and click Begin to proceed.
    9. Click Yes on the _Begin Upgrade_ window.
    10. As the upgrade process starts, you will be logged out from Nexus and will be prompted with login dialog box.
-   11. Login to Nexus 3 using your EID and password (make sure you have Administrator access in Nexus 2 before the upgrade so you will be able to login to Nexus 3 with the same access level)
+   11. Login to Nexus 3 using your username and password (make sure your user have Administrator access in Nexus 2 before the upgrade so you will be able to login to Nexus 3 with the same access level)
    12. Go to Administrator menu
    13. Select _Upgrade_ located in the System section of the _Administration _main menu.
    14. In the _Preparing _screen, the status of the contents and repositories to be upgraded are shown.
@@ -122,7 +127,7 @@ nexus:
   container_name: nexus
   restart: always
 - image: accenture/adop-nexus:0.1.4
-+ image: accenture/adop-nexus:0.2.0
++ image: accenture/adop-nexus:0.2.1
   net: ${CUSTOM_NETWORK_NAME}
   expose:
     - "8081"
@@ -164,7 +169,7 @@ Note: _If you hit Nexus and it give 502 you can restart proxy container. It sill
 
 # Issues
 ## Outstanding issues
-  1. View privileges are missing on the migrated repositories.
+  1. View privileges are missing on the migrated repositories. The solutuion for this issue is on the SonaType ticket.
    * Known issue as per https://issues.sonatype.org/browse/NEXUS-12222
    * Artifacts can still be downloaded but not browsable from the UI
 
