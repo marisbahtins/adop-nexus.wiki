@@ -20,6 +20,7 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 
 ## Upgrade from version 2.x to 2.14.5
 > Skip this step if you already have 2.14.5 <br/>
+
 Steps -
 * Redeploy Nexus using version 2.14.5 (docker image: accenture/adop-nexus:0.1.4)
    1. SSH on your ADOP/C
