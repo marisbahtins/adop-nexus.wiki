@@ -1,5 +1,5 @@
 # Introduction
-This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
+This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/C.
 
 # Before your start please read this!!!
 > Please do not pull latest adop-docker-compose and run init as that will invalidate your nexus setup.<br/>
