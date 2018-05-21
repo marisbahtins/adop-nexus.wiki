@@ -8,7 +8,7 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/C.
 
 > These Nexus steps is based on assumption that your ADOP/C is running on AWS but instructions can be adapted as appropriate for another cloud provider/on-prem.
 
-**Current Version**: 2.11.3-01<br/>
+**Current Version**: 2.x<br/>
 **Upgraded Version**: 3.7.1
 
 # High-Level Plan
