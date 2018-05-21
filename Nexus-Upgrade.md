@@ -18,13 +18,18 @@ This wiki page provides upgrade plan and steps to upgrade Nexus in ADOP/E.
 * [Perform Upgrade using HTTP Download method](#perform-upgrade-using-http-download-method)
 * [Kill Nexus 2 and deploy Nexus 3 on ADOP/C](#kill-nexus-2-and-deploy-nexus-3-on-adopc)
 
-## Upgrade from version 2.11.2-06 to 2.14.5
+## Upgrade from version 2.x to 2.14.5
+> Skip this step if you already have 2.14.5
 Steps -
 * Redeploy Nexus using version 2.14.5 (docker image: accenture/adop-nexus:0.1.4)
    1. SSH on your ADOP/C
    2. _cd_ to your root _adop-docker-compose_ folder
-   3. Update docker-compose.yml to use Nexus 2.14.5 image
-   4. Re-deploy adop-c
+   3. Update docker-compose.yml to use _image: accenture/adop-nexus:0.1.4_ Nexus docker image
+   4. Re-deploy ADOP/C
+```
+export PRIVATE_IP=$(curl http://instance-data/latest/meta-data/local-ipv4)
+./adop compose -i ${PRIVATE_IP} -f etc/aws/default.yml init
+```
    5. Validate that Nexus is up and running
    6. Perform Nexus functionality testing
 
